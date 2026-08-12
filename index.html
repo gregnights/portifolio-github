@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio — Gregor Neetzow</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <h1>Gregor Neetzow</h1>
+      <p class="subtitle">Portfólio — projetos públicos no GitHub</p>
+      <div class="actions">
+        <button id="refreshRepos">Atualizar projetos do GitHub</button>
+        <button id="exportPdf">Exportar currículo (PDF)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <h2>Sobre</h2>
+      <p>Bem-vindo ao meu portfólio hospedado como página estática. Esta página busca automaticamente os repositórios públicos do GitHub do usuário <strong>gregnights</strong> e exibe descrições e READMEs quando disponíveis. Edite o conteúdo do currículo abaixo antes de exportar para PDF.</p>
+    </section>
+
+    <section id="cv">
+      <h2>Currículo</h2>
+      <div id="cvContent" contenteditable="true">
+        <h3>Resumo</h3>
+        <p>Desenvolvedor full-stack com experiência em projetos web e apps. Edite este texto para refletir seu currículo real antes de exportar.</p>
+        <h3>Experiência</h3>
+        <ul>
+          <li>Projeto Garapuvu — desenvolvimento, implantação e manutenção.</li>
+          <li>Freelance — aplicações web e integrações de API.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projetos do GitHub</h2>
+      <div id="projectsList">
+        <p class="muted">Carregando projetos...</p>
+      </div>
+    </section>
+
+    <section id="garapuvu" class="highlight">
+      <h2>Garapuvu — destaque</h2>
+      <article>
+        <h3>Meu primeiro app freelance 360 (dentro do Garapuvu)</h3>
+        <p>Descrição curta: este é o primeiro app desenvolvido em um contexto de freelance completo — análise de requisitos, design, implementação e deploy.</p>
+        <p>Principais responsabilidades e aprendizados:</p>
+        <ul>
+          <li>Coleta de requisitos com o cliente e definição do escopo.</li>
+          <li>Arquitetura simples: front-end responsivo, backend leve e hosting em Firebase/hosting estático.</li>
+          <li>Entrega full-cycle: testes, documentação e implantação.</li>
+          <li>Lições: comunicação com o cliente, priorização de MVP, e automação de deploy.</li>
+        </ul>
+        <p>Se quiser, substitua esse texto pela descrição real do seu app dentro do repositório Garapuvu; a página também tenta puxar o README do repositório automaticamente.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner footer-inner">
+      <div class="links">
+        <a href="https://www.linkedin.com/in/gregorneetzow/" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+          <!-- LinkedIn SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 24h5V7H0v17zM8 7v17h5v-9c0-4 5-4.3 5 0v9h5V13c0-7-8-6.7-10-3V7H8z"/></svg>
+        </a>
+        <a href="https://github.com/gregnights" target="_blank" aria-label="GitHub" title="GitHub">
+          <!-- GitHub SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.76.41-1.27.75-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39s1.96.13 2.88.39c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56C20.71 21.4 24 17.08 24 12 24 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://projeto-garapuvu.web.app/" target="_blank" aria-label="Garapuvu" title="Garapuvu">
+          <!-- Generic project icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4 7v6l8 4.5L20 13V7l-8 2.5zM2 17v2l10 5 10-5v-2l-10 5L2 17z"/></svg>
+        </a>
+      </div>
+      <div class="copyright">© <span id="year"></span> Gregor Neetzow</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
