@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "echo \"no build step\""
+    "build": "echo \"no build step\"",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:headed:slow": "npx playwright test --config=playwright.slow.config.js --headed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.8.0",
+    "@playwright/test": "^1.44.0",
+    "axe-playwright": "^2.2.2"
   }
 }

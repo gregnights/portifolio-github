@@ -1,8 +1,8 @@
 const username = 'gregnights';
 const projectsList = document.getElementById('projectsList');
 const yearSpan = document.getElementById('year');
-const refreshBtn = document.getElementById('refreshRepos');
-const exportBtn = document.getElementById('exportPdf');
+const exportBtn = document.querySelector('[data-testid="export-pdf-button"]');
+const cvSection = document.querySelector('[data-testid="section-cv"]');
 
 yearSpan.textContent = new Date().getFullYear();
 
@@ -12,33 +12,76 @@ async function fetchJSON(url){
   return res.json();
 }
 
-async function fetchText(url){
-  const res = await fetch(url);
-  if(!res.ok) throw new Error(res.status);
-  return res.text();
-}
-
-async function tryReadme(user, repo){
-  const branches = ['main','master'];
-  for(const b of branches){
-    const url = `https://raw.githubusercontent.com/${user}/${repo}/${b}/README.md`;
-    try{
-      const text = await fetchText(url);
-      return text;
-    }catch(e){
-      // try next
-    }
+function getTechChips(repo){
+  const techs = new Set();
+  if(repo.language){
+    techs.add(repo.language);
   }
-  return null;
+  if(repo.topics){
+    repo.topics.forEach(topic => {
+      const normalized = topic.toLowerCase();
+      const allowed = ['react','vue','angular','svelte','node','express','firebase','docker','flutter','django','rails','laravel','typescript','javascript','python','go','rust','java','php','spring'];
+      if(allowed.includes(normalized)){
+        techs.add(normalized);
+      }
+    });
+  }
+  return Array.from(techs).slice(0, 5);
 }
 
-function renderRepoCard(repo, readmeHtml){
+function techLabel(iconName){
+  const map = {
+    javascript: 'JS',
+    typescript: 'TS',
+    html: 'HTML',
+    css: 'CSS',
+    python: 'Python',
+    dart: 'Dart',
+    flutter: 'Flutter',
+    react: 'React',
+    node: 'Node',
+    express: 'Express',
+    firebase: 'Firebase',
+    docker: 'Docker',
+    vue: 'Vue',
+    angular: 'Angular',
+    svelte: 'Svelte',
+    next: 'Next.js',
+    nuxt: 'Nuxt',
+    rails: 'Rails',
+    laravel: 'Laravel',
+    go: 'Go',
+    rust: 'Rust',
+    java: 'Java',
+    spring: 'Spring',
+    php: 'PHP',
+    c: 'C',
+    'c++': 'C++',
+    'c#': 'C#'
+  };
+  return map[iconName.toLowerCase()] || iconName.charAt(0).toUpperCase() + iconName.slice(1);
+}
+
+function renderTechIcons(repo){
+  const techs = getTechChips(repo);
+  if(!techs.length) return '';
+  return `<div class="tech-icons">${techs.map(t => `<span class="tech-chip">${techLabel(t)}</span>`).join('')}</div>`;
+}
+
+function renderRepoCard(repo){
+  const summary = repo.description ? repo.description : 'Resumo rápido do repositório não disponível.';
+  const readmeUrl = `https://github.com/${username}/${repo.name}/blob/${repo.default_branch}/README.md`;
+  const techIcons = renderTechIcons(repo);
+  const updated = new Date(repo.updated_at).toLocaleDateString('pt-BR', { year:'numeric', month:'short' });
+
   const div = document.createElement('div');
   div.className = 'card';
   div.innerHTML = `
     <h3><a href="${repo.html_url}" target="_blank">${repo.name}</a></h3>
-    <div class="repo-desc">${repo.description || ''}</div>
-    <div class="readme">${readmeHtml || ''}</div>
+    ${techIcons}
+    <div class="repo-summary">${summary}</div>
+    <div class="repo-meta">Última atualização: ${updated}</div>
+    <a class="readme-link" href="${readmeUrl}" target="_blank">📄 Ver README</a>
   `;
   return div;
 }
@@ -52,27 +95,7 @@ async function loadRepos(){
       return;
     }
     projectsList.innerHTML = '';
-    for(const r of repos){
-      const repoDiv = document.createElement('div');
-      repoDiv.className = 'card';
-      repoDiv.innerHTML = `<h3><a href="${r.html_url}" target="_blank">${r.name}</a></h3><div class="repo-desc">${r.description||''}</div><div class="readme muted">Carregando README...</div>`;
-      projectsList.appendChild(repoDiv);
-      // fetch readme
-      try{
-        const md = await tryReadme(username, r.name);
-        const readmeEl = repoDiv.querySelector('.readme');
-        if(md){
-          readmeEl.classList.remove('muted');
-          readmeEl.innerHTML = marked.parse(md.substring(0, 2000));
-        }else{
-          readmeEl.textContent = '(README não encontrado)';
-        }
-      }catch(e){
-        const readmeEl = repoDiv.querySelector('.readme');
-        readmeEl.textContent = '(Erro ao carregar README)';
-      }
-    }
-    // Highlight Garapuvu if present
+    repos.forEach(r => projectsList.appendChild(renderRepoCard(r)));
     const g = repos.find(r=>/garapuvu/i.test(r.name));
     if(g){
       highlightGarapuvu(g);
@@ -82,37 +105,28 @@ async function loadRepos(){
   }
 }
 
-async function highlightGarapuvu(repo){
-  try{
-    const md = await tryReadme(username, repo.name);
-    const section = document.getElementById('garapuvu');
-    if(md){
-      const html = marked.parse(md);
-      // append README content to the Garapuvu section
-      const container = document.createElement('div');
-      container.className = 'card';
-      container.innerHTML = `<h4><a href="${repo.html_url}" target="_blank">${repo.name} — README</a></h4>${html}`;
-      section.appendChild(container);
-    }
-  }catch(e){
-    console.warn('Não foi possível carregar README do Garapuvu', e);
-  }
+function highlightGarapuvu(repo){
+  const section = document.getElementById('garapuvu');
+  const readmeUrl = `https://github.com/${username}/${repo.name}/blob/${repo.default_branch}/README.md`;
+  const container = document.createElement('div');
+  container.className = 'card';
+  container.innerHTML = `
+    <h4><a href="${repo.html_url}" target="_blank">${repo.name} — README</a></h4>
+    <div class="repo-summary">Este repositório contém o app freelance 360 dentro do projeto Garapuvu. Consulte o README para detalhes de arquitetura, funções, deploy e histórico de versão.</div>
+    <a class="readme-link" href="${readmeUrl}" target="_blank">📄 Ver README do Garapuvu</a>
+  `;
+  section.appendChild(container);
 }
 
-refreshBtn.addEventListener('click', ()=>{
-  loadRepos();
-});
-
 exportBtn.addEventListener('click', ()=>{
-  const cv = document.getElementById('cv');
   const opt = {
     margin:       0.5,
-    filename:     'curriculo.pdf',
+    filename:     'curriculo-gregor-neetzow.pdf',
     image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2 },
+    html2canvas:  { scale: 2, backgroundColor: '#07060a' },
     jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
   };
-  html2pdf().set(opt).from(document.getElementById('cv')).save();
+  html2pdf().set(opt).from(cvSection).save();
 });
 
 // Auto-load on open
