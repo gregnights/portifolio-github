@@ -22,3 +22,28 @@ Notas e personalização:
 - Caso seu repositório use outra branch que não `main` ou `master`, ajuste o código em `script.js` para incluir essa branch.
 
 Se quiser, eu atualizo a descrição do projeto Garapuvu com textos que você fornecer.
+
+## Deploy na Vercel
+
+Este projeto já está estruturado para deploy estático na Vercel. Arquivos adicionados:
+
+- [vercel.json](vercel.json) — configuração de build/rotas para servir o `index.html` como site estático.
+- [package.json](package.json) — arquivo mínimo para facilitar integrações.
+- [.gitignore](.gitignore) — arquivos ignorados.
+
+Para publicar via Vercel (opções):
+
+1. Usando o site Vercel:
+	- Vá em https://vercel.com/new, conecte sua conta GitHub e selecione este repositório.
+	- Aceite as configurações padrão; o deploy é automático.
+
+2. Usando a CLI `vercel` (opcional):
+	- Instale a CLI: `npm i -g vercel`
+	- No diretório do projeto execute:
+
+```powershell
+vercel login
+vercel --prod
+```
+
+Se preferir, eu posso tentar criar o repositório remoto e fazer o push para você (preciso que o `gh` esteja instalado e autenticado no seu ambiente), ou você pode conectar o repositório manualmente pelo site da Vercel.
