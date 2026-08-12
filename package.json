@@ -6,11 +6,42 @@
     "build": "echo \"no build step\"",
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
-    "test:headed:slow": "npx playwright test --config=playwright.slow.config.js --headed"
+    "test:headed:slow": "npx playwright test --config=playwright.slow.config.js --headed",
+    "lint": "npx eslint . --ext .js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.8.0",
     "@playwright/test": "^1.44.0",
-    "axe-playwright": "^2.2.2"
+    "axe-playwright": "^2.2.2",
+    "eslint": "^8.57.1"
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "node": true,
+      "es2021": true
+    },
+    "parserOptions": {
+      "ecmaVersion": 2021,
+      "sourceType": "module"
+    },
+    "extends": [
+      "eslint:recommended"
+    ],
+    "globals": {
+      "html2pdf": "readonly"
+    },
+    "rules": {
+      "no-unused-vars": [
+        "warn",
+        {
+          "argsIgnorePattern": "^_"
+        }
+      ],
+      "no-console": "off"
+    }
+  },
+  "dependencies": {
+    "html2pdf": "^0.0.11"
   }
 }
