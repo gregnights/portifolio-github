@@ -71,6 +71,20 @@ a:focus-visible{outline:3px solid rgba(0,229,255,0.5);outline-offset:3px;border-
 	transition:gap .2s ease,color .18s ease;
 }
 .readme-link:hover{color:#fff;gap:.7rem;text-decoration:underline}
+/* chevron ">>" em degradê neon, no lugar do ícone */
+.readme-link .chev{
+	font-family:Orbitron,ui-monospace,SFMono-Regular,Menlo,monospace;
+	font-weight:700;
+	font-size:.9em;
+	letter-spacing:-.12em;
+	background:linear-gradient(90deg,var(--accent),var(--accent-2));
+	-webkit-background-clip:text;
+	background-clip:text;
+	color:transparent;
+	filter:drop-shadow(0 0 6px rgba(0,229,255,.45));
+	transition:transform .2s ease,filter .2s ease;
+}
+.readme-link:hover .chev{transform:translateX(2px);filter:drop-shadow(0 0 9px rgba(0,229,255,.75))}
 .highlight{border-left:3px solid var(--accent);padding:1rem}
 
 /* ===== Rodapé ===== */
@@ -129,6 +143,23 @@ a:focus-visible{outline:3px solid rgba(0,229,255,0.5);outline-offset:3px;border-
 	:root{--gutter:2rem}   /* mais respiro lateral em telas largas */
 	.glass{padding:1.5rem}
 }
+
+/* ===== Tema de impressão: aplicado só enquanto o PDF é gerado =====
+   O html2pdf clona o conteúdo num container de fundo branco fixo, então o
+   texto claro do tema escuro sairia invisível. Aqui invertemos para tinta
+   escura sobre branco, que também imprime melhor. */
+.pdf-export{
+	background:#fff!important;
+	border:0!important;
+	box-shadow:none!important;
+	padding:0!important;
+	color:#111827!important;
+}
+.pdf-export h2{color:#5b21b6!important}
+.pdf-export h3{color:#111827!important}
+.pdf-export p,.pdf-export li,.pdf-export strong{color:#1f2937!important}
+.pdf-export .cv-card{background:#fff!important;border:0!important;box-shadow:none!important;padding:0!important}
+.pdf-export a{color:#1d4ed8!important}
 
 /* respeita quem pediu menos animação no sistema */
 @media (prefers-reduced-motion:reduce){

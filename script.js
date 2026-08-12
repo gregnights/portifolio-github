@@ -81,7 +81,7 @@ function renderRepoCard(repo){
     ${techIcons}
     <div class="repo-summary">${summary}</div>
     <div class="repo-meta">Última atualização: ${updated}</div>
-    <a class="readme-link" href="${readmeUrl}" target="_blank">📄 Ver README</a>
+    <a class="readme-link" href="${readmeUrl}" target="_blank"><span class="chev" aria-hidden="true">&gt;&gt;</span> Ver README</a>
   `;
   return div;
 }
@@ -113,20 +113,34 @@ function highlightGarapuvu(repo){
   container.innerHTML = `
     <h4><a href="${repo.html_url}" target="_blank">${repo.name} — README</a></h4>
     <div class="repo-summary">Este repositório contém o app freelance 360 dentro do projeto Garapuvu. Consulte o README para detalhes de arquitetura, funções, deploy e histórico de versão.</div>
-    <a class="readme-link" href="${readmeUrl}" target="_blank">📄 Ver README do Garapuvu</a>
+    <a class="readme-link" href="${readmeUrl}" target="_blank"><span class="chev" aria-hidden="true">&gt;&gt;</span> Ver README do Garapuvu</a>
   `;
   section.appendChild(container);
 }
 
-exportBtn.addEventListener('click', ()=>{
+exportBtn.addEventListener('click', async ()=>{
   const opt = {
     margin:       0.5,
     filename:     'curriculo-gregor-neetzow.pdf',
     image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2, backgroundColor: '#07060a' },
-    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+    // o html2pdf sempre clona para um container branco: o fundo precisa acompanhar
+    html2canvas:  { scale: 2, backgroundColor: '#ffffff', useCORS: true },
+    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+    pagebreak:    { mode: ['avoid-all', 'css'] }
   };
-  html2pdf().set(opt).from(cvSection).save();
+
+  // troca para o tema de impressão só durante a geração
+  cvSection.classList.add('pdf-export');
+  exportBtn.disabled = true;
+  try{
+    await html2pdf().set(opt).from(cvSection).save();
+  }catch(err){
+    console.error('Falha ao exportar o currículo em PDF', err);
+    alert('Não foi possível gerar o PDF. Tente novamente.');
+  }finally{
+    cvSection.classList.remove('pdf-export');
+    exportBtn.disabled = false;
+  }
 });
 
 // Auto-load on open
