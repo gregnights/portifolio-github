@@ -1,0 +1,8 @@
+git pull
+git checkout -b nome-branch
+git add * 
+git commit -m "mensagem do commit"
+git push
+
+// ir para o github na aba pull request e abrir o novo pull request
+// depois desse passo revisar o código e por último mergear o novo código
