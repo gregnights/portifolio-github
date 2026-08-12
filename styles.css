@@ -25,8 +25,9 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',
 .btn:hover,.btn:focus{background:rgba(0,229,255,0.12);color:#ffffff;transform:translateY(-1px);outline:none}
 .btn:focus-visible{outline:3px solid rgba(0,229,255,0.5);outline-offset:3px}
 /* main centralizado com a mesma medida do cabeçalho */
-.container{max-width:var(--maxw);margin:0 auto;padding:2rem var(--gutter) 1rem}
-.glass{background:var(--panel);border:1px solid rgba(255,255,255,0.04);padding:1rem;border-radius:12px;box-shadow:var(--glow);margin-bottom:1rem}
+/* espaçamento uniforme entre as seções, inclusive nas que não são .glass */
+.container{max-width:var(--maxw);margin:0 auto;padding:2rem var(--gutter) 1rem;display:flex;flex-direction:column;gap:2.5rem}
+.glass{background:var(--panel);border:1px solid rgba(255,255,255,0.04);padding:1rem;border-radius:12px;box-shadow:var(--glow)}
 h2{font-family:Orbitron,Inter;margin:0 0 .6rem 0;color:var(--accent-2);font-size:1.5rem}
 /* subtítulo de seção (ex.: "Diferenciais técnicos") */
 .glass > h3{font-family:Orbitron,Inter,system-ui;color:var(--accent);font-size:1.05rem;letter-spacing:.5px;margin:1.75rem 0 .4rem}
